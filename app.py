@@ -2148,6 +2148,16 @@ def main() -> None:
         model=watsonx_model,
     )
 
+    test_provider = provider_choice
+    test_client = groq_client if provider_choice == "Groq" else watsonx_client
+    test_model = (
+        groq_client.models[0] if groq_client.models else "unknown"
+    ) if provider_choice == "Groq" else watsonx_model
+    test_selection = (test_provider, test_model)
+    if st.session_state.get("llm_test_selection") != test_selection:
+        st.session_state["llm_test_selection"] = test_selection
+        st.session_state["llm_test_result"] = None
+
     single_provider_chain = _enabled_provider_chain(
         provider_choice=provider_choice,
         groq_client=groq_client,
@@ -2185,26 +2195,30 @@ def main() -> None:
         )
 
     with st.sidebar:
-        if st.button("Test LLM Connection", use_container_width=True):
+        if st.button(
+            "Test LLM Connection",
+            use_container_width=True,
+            help="Tests the selected provider, including when Collaborative Council mode is enabled.",
+        ):
             try:
-                test_client = reasoning_client if active_provider_name != "Collaborative Council" else (watsonx_client or groq_client)
-                test_provider = "IBM watsonx.ai" if test_client is watsonx_client and watsonx_client is not None else "Groq"
+                if test_provider == "Groq" and not groq_client.enabled:
+                    raise RuntimeError("Add GROQ_API_KEY to .env before testing Groq.")
+                if test_client is None:
+                    raise RuntimeError("Missing configuration: " + ", ".join(missing_watsonx) + ".")
                 ok, message = _test_llm_connection(test_client, test_provider)
-                st.session_state["llm_test_result"] = {"ok": ok, "message": message}
+                st.session_state["llm_test_result"] = {"provider": test_provider, "ok": ok, "message": message}
             except Exception as exc:
                 normalized = _normalize_provider_error(test_provider, exc)
-                if test_provider == "IBM watsonx.ai" and _is_watson_quota_error(exc):
-                    normalized = (
-                        f"{normalized} This run will fall back to Groq+Local until Watson quota is restored."
-                    )
-                st.session_state["llm_test_result"] = {"ok": False, "message": normalized}
+                st.session_state["llm_test_result"] = {"provider": test_provider, "ok": False, "message": normalized}
 
         llm_test_result = st.session_state.get("llm_test_result")
         if isinstance(llm_test_result, dict):
+            provider_label = str(llm_test_result.get("provider", test_provider))
+            message = str(llm_test_result.get("message", "Connection failed"))
             if llm_test_result.get("ok"):
-                st.success(str(llm_test_result.get("message", "Connection OK")))
+                st.success(f"{provider_label}: {message}")
             else:
-                st.error(str(llm_test_result.get("message", "Connection failed")))
+                st.error(f"{provider_label}: {message}")
 
     _render_llm_badge(active_provider_name, active_model_name)
 
