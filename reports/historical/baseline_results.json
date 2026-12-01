@@ -1,0 +1,230 @@
+{
+  "model_run_id": "bd546034-c620-4fc3-a3e1-04febdf6bf7c",
+  "source_key": "sowide_benchmark_v1",
+  "source_sha256": "86d6ec8c34f1cb17e4acb5429fc02ca62988abfb621149a4ce0c4122a4f6983c",
+  "pipeline_sha256": "47eb07f5eb3942418528664785076b3996a7392b109d998f808d62d3f67e1976",
+  "split_policy": {
+    "train": {
+      "rows": 3142,
+      "first_year": 2001,
+      "last_year": 2014,
+      "failed_samples": 403
+    },
+    "validation": {
+      "rows": 233,
+      "first_year": 2015,
+      "last_year": 2015,
+      "failed_samples": 27
+    },
+    "test": {
+      "rows": 2815,
+      "first_year": 2016,
+      "last_year": 2018,
+      "failed_samples": 72
+    }
+  },
+  "parameters": {
+    "features": [
+      "1_current_assets",
+      "1_total_assets",
+      "1_cost_of_goods_sold",
+      "1_total_long_term_debt",
+      "1_depreciation_and_amortization",
+      "1_ebit",
+      "1_ebitda",
+      "1_gross_profit",
+      "1_inventory",
+      "1_total_current_liabilities",
+      "1_net_income",
+      "1_retained_earnings",
+      "1_total_receivables",
+      "1_total_revenue",
+      "1_market_value",
+      "1_total_liabilities",
+      "1_net_sales",
+      "1_total_operating_expenses",
+      "2_current_assets",
+      "2_total_assets",
+      "2_cost_of_goods_sold",
+      "2_total_long_term_debt",
+      "2_depreciation_and_amortization",
+      "2_ebit",
+      "2_ebitda",
+      "2_gross_profit",
+      "2_inventory",
+      "2_total_current_liabilities",
+      "2_net_income",
+      "2_retained_earnings",
+      "2_total_receivables",
+      "2_total_revenue",
+      "2_market_value",
+      "2_total_liabilities",
+      "2_net_sales",
+      "2_total_operating_expenses",
+      "3_current_assets",
+      "3_total_assets",
+      "3_cost_of_goods_sold",
+      "3_total_long_term_debt",
+      "3_depreciation_and_amortization",
+      "3_ebit",
+      "3_ebitda",
+      "3_gross_profit",
+      "3_inventory",
+      "3_total_current_liabilities",
+      "3_net_income",
+      "3_retained_earnings",
+      "3_total_receivables",
+      "3_total_revenue",
+      "3_market_value",
+      "3_total_liabilities",
+      "3_net_sales",
+      "3_total_operating_expenses"
+    ],
+    "preprocessing": "train-only median imputation, signed log1p, standard scaling",
+    "class_weight": "balanced",
+    "C": 1.0,
+    "random_state": 42,
+    "max_iter": 5000,
+    "threshold_selection": "maximum validation F1; test labels are not used",
+    "threshold": 0.6931925066720983,
+    "sklearn_version": "1.4.2",
+    "probabilities_calibrated": false
+  },
+  "metrics": {
+    "validation": {
+      "dummy_prior": {
+        "rows": 233,
+        "positives": 27,
+        "threshold": 0.5,
+        "accuracy": 0.8841201716738197,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc_average_precision": 0.11587982832618025,
+        "brier_score": 0.10260501816254324,
+        "confusion_matrix": {
+          "true_negative": 206,
+          "false_positive": 0,
+          "false_negative": 27,
+          "true_positive": 0
+        }
+      },
+      "logistic_default": {
+        "rows": 233,
+        "positives": 27,
+        "threshold": 0.5,
+        "accuracy": 0.6866952789699571,
+        "precision": 0.25,
+        "recall": 0.8518518518518519,
+        "f1": 0.3865546218487395,
+        "roc_auc": 0.8376483279395902,
+        "pr_auc_average_precision": 0.5713567699089723,
+        "brier_score": 0.19888518322192547,
+        "confusion_matrix": {
+          "true_negative": 137,
+          "false_positive": 69,
+          "false_negative": 4,
+          "true_positive": 23
+        }
+      },
+      "logistic_validation_f1": {
+        "rows": 233,
+        "positives": 27,
+        "threshold": 0.6931925066720983,
+        "accuracy": 0.8626609442060086,
+        "precision": 0.44680851063829785,
+        "recall": 0.7777777777777778,
+        "f1": 0.5675675675675675,
+        "roc_auc": 0.8376483279395902,
+        "pr_auc_average_precision": 0.5713567699089723,
+        "brier_score": 0.19888518322192547,
+        "confusion_matrix": {
+          "true_negative": 180,
+          "false_positive": 26,
+          "false_negative": 6,
+          "true_positive": 21
+        }
+      }
+    },
+    "test": {
+      "dummy_prior": {
+        "rows": 2815,
+        "positives": 72,
+        "threshold": 0.5,
+        "accuracy": 0.9744227353463588,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc_average_precision": 0.02557726465364121,
+        "brier_score": 0.035467275088370324,
+        "confusion_matrix": {
+          "true_negative": 2743,
+          "false_positive": 0,
+          "false_negative": 72,
+          "true_positive": 0
+        }
+      },
+      "logistic_default": {
+        "rows": 2815,
+        "positives": 72,
+        "threshold": 0.5,
+        "accuracy": 0.7801065719360568,
+        "precision": 0.08748114630467571,
+        "recall": 0.8055555555555556,
+        "f1": 0.15782312925170067,
+        "roc_auc": 0.8550806092275287,
+        "pr_auc_average_precision": 0.2159796659729148,
+        "brier_score": 0.15445072616170694,
+        "confusion_matrix": {
+          "true_negative": 2138,
+          "false_positive": 605,
+          "false_negative": 14,
+          "true_positive": 58
+        }
+      },
+      "logistic_validation_f1": {
+        "rows": 2815,
+        "positives": 72,
+        "threshold": 0.6931925066720983,
+        "accuracy": 0.9104795737122557,
+        "precision": 0.16417910447761194,
+        "recall": 0.6111111111111112,
+        "f1": 0.25882352941176473,
+        "roc_auc": 0.8550806092275287,
+        "pr_auc_average_precision": 0.2159796659729148,
+        "brier_score": 0.15445072616170694,
+        "confusion_matrix": {
+          "true_negative": 2519,
+          "false_positive": 224,
+          "false_negative": 28,
+          "true_positive": 44
+        }
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.4",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.2",
+      "scikit-learn": "1.4.2",
+      "scipy": "1.13.1",
+      "matplotlib": "3.8.4",
+      "psycopg": "3.3.2",
+      "joblib": "1.4.2"
+    },
+    "postgresql": "17.12 (Debian 17.12-1.pgdg13+1)"
+  },
+  "company_overlap_between_splits": 0,
+  "limitations": [
+    "Predicts released benchmark outcome labels; filing dates and filing-time feature availability are not independently verified.",
+    "Chronological partitions are those actually present in the released files, not the different dates described in the 2022 paper.",
+    "Class-weighted probabilities are not calibrated bankruptcy probabilities.",
+    "Only 27 validation positives and 72 test positives; threshold and metrics are uncertain and sample-selection dependent.",
+    "Company keys and the fiscal year are excluded from features. The annual CSV is not used to train this baseline."
+  ],
+  "model_artifact_sha256": "22357b86570c972db1bcc4cfeae48a54beebac765eb4f124328cd5a818e6bc47"
+}

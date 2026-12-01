@@ -1,0 +1,33 @@
+{
+  "mapping_source": "https://www.mdpi.com/1999-5903/14/8/244#table_body_display_fi-14-00244-t002",
+  "note": "Published variable names are preserved as a dictionary, not independently verified accounting facts. The downloaded annual CSV has identical X14 and X17 columns. No currency-unit conversion or relabeling is applied.",
+  "annual_features": {
+    "X1": "current_assets",
+    "X2": "cost_of_goods_sold",
+    "X3": "depreciation_and_amortization",
+    "X4": "ebitda",
+    "X5": "inventory",
+    "X6": "net_income",
+    "X7": "total_receivables",
+    "X8": "market_value",
+    "X9": "net_sales",
+    "X10": "total_assets",
+    "X11": "total_long_term_debt",
+    "X12": "ebit",
+    "X13": "gross_profit",
+    "X14": "total_current_liabilities",
+    "X15": "retained_earnings",
+    "X16": "total_revenue",
+    "X17": "total_liabilities",
+    "X18": "total_operating_expenses"
+  },
+  "identifiers": {
+    "annual.company_name": "Anonymous source company key, namespaced under sowide_annual_v1",
+    "benchmark.cik": "Anonymous source sample/company key, namespaced under sowide_benchmark_v1; not a verified SEC CIK"
+  },
+  "labels": {
+    "annual.status_label": "Company-level alive/failed label repeated across fiscal years; not next-year event ground truth",
+    "benchmark.status_label": "Released sample outcome label, used as supplied; filing dates and horizon cannot be independently verified from these artifacts"
+  },
+  "benchmark_features": "Named accounting fields at source window positions 1, 2, and 3. The 54 values are retained as supplied; no exact calendar-year correspondence is invented."
+}

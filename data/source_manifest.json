@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/sowide/bankruptcy_dataset",
+  "revision": "8bcd8db3b432b1fa6d65e26753b5c9fc6567438d",
+  "license": "CC-BY-4.0",
+  "paper": "https://doi.org/10.3390/fi14080244",
+  "artifacts": {
+    "american_bankruptcy_dataset.csv": {
+      "sha256": "d64ed85ae786d75113455ae238feb24015d19716c10ec1de3a90a52eddc7b04a",
+      "bytes": 12395824
+    },
+    "dataset_paper.zip": {
+      "sha256": "86d6ec8c34f1cb17e4acb5429fc02ca62988abfb621149a4ce0c4122a4f6983c",
+      "bytes": 8603541
+    }
+  }
+}

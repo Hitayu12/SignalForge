@@ -1,0 +1,4 @@
+source_split,first_year,last_year,samples,failed_samples,failed_pct
+train,2001,2014,3142,403,12.8262
+validation,2015,2015,233,27,11.5880
+test,2016,2018,2815,72,2.5577

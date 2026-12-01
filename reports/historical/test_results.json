@@ -1,0 +1,10 @@
+{
+  "python": "3.12.4",
+  "pipeline_sha256": "47eb07f5eb3942418528664785076b3996a7392b109d998f808d62d3f67e1976",
+  "tests_run": 15,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "postgres_integration_enabled": true,
+  "successful": true
+}

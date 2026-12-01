@@ -1,0 +1,20 @@
+{
+  "first_load_counts": {
+    "data_sources": 2,
+    "companies": 15161,
+    "annual_financial_records": 78682,
+    "bankruptcy_outcomes": 15161,
+    "benchmark_samples": 6190,
+    "benchmark_financial_records": 18570
+  },
+  "second_load_counts": {
+    "data_sources": 2,
+    "companies": 15161,
+    "annual_financial_records": 78682,
+    "bankruptcy_outcomes": 15161,
+    "benchmark_samples": 6190,
+    "benchmark_financial_records": 18570
+  },
+  "idempotent": true,
+  "note": "Audit entries are appended for each successful load; source/domain rows remain unique."
+}

@@ -1,0 +1,12 @@
+{
+  "annual_company_years": 78682,
+  "benchmark_samples": 6190,
+  "benchmark_features": 54,
+  "figure_count": 4,
+  "notes": [
+    "Annual failed labels are company-level, not bankruptcy events in each year.",
+    "Financial values retain source units; absolute dollar scales have not been independently verified.",
+    "Window positions are preserved without inventing calendar dates.",
+    "No anonymous identifiers are reconciled to Yahoo Finance or SEC companies."
+  ]
+}

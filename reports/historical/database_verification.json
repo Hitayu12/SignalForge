@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "domain_row_counts": {
+    "data_sources": 2,
+    "companies": 15161,
+    "annual_financial_records": 78682,
+    "bankruptcy_outcomes": 15161,
+    "benchmark_samples": 6190,
+    "benchmark_financial_records": 18570
+  },
+  "annual_counts_match_pandas": true,
+  "financial_group_means_match_pandas": true,
+  "comparison_rtol": 1e-09,
+  "integrity": {
+    "orphan_financial_rows": 0,
+    "missing_outcomes": 0,
+    "duplicate_company_years": 0,
+    "independently_verified_filing_years": 0
+  }
+}
